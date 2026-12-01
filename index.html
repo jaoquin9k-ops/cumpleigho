@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>cumpleIGHO — Gestor de Cumpleaños y Calendario</title>
+<title>IGHO — Cumpleaños y Refrigerios</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.460.0"></script>
@@ -29,14 +29,14 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
 
 <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-  <div class="flex items-center gap-2.5 shrink-0">
+  <button type="button" data-tab="home" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-purple-500 text-white flex items-center justify-center"><i data-lucide="cake" class="w-5 h-5"></i></div>
-   <span class="font-bold text-lg text-slate-900 hidden sm:block">cumple<span class="text-brand-600">IGHO</span></span>
-  </div>
+   <span class="font-bold text-lg text-brand-600">IGHO</span>
+  </button>
   <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-   <button type="button" class="tab" data-tab="form"><i data-lucide="user-plus" class="w-4 h-4"></i><span>Registrar</span></button>
-   <button type="button" class="tab" data-tab="calendar"><i data-lucide="calendar-days" class="w-4 h-4"></i><span>Calendario</span><span id="nav-badge" class="px-1.5 text-[11px] font-bold rounded-full bg-brand-100 text-brand-700">0</span></button>
-   <button type="button" class="tab" data-tab="admin"><i data-lucide="lock" class="w-4 h-4"></i><span>Admin</span></button>
+   <button type="button" class="tab" data-tab="form"><i data-lucide="user-plus" class="w-4 h-4"></i><span class="hidden sm:inline">Registrar</span></button>
+   <button type="button" class="tab" data-tab="calendar"><i data-lucide="calendar-days" class="w-4 h-4"></i><span class="hidden sm:inline">Calendario</span><span id="nav-badge" class="px-1.5 text-[11px] font-bold rounded-full bg-brand-100 text-brand-700">0</span></button>
+   <button type="button" class="tab" data-tab="snacks"><i data-lucide="coffee" class="w-4 h-4"></i><span class="hidden sm:inline">Refrigerios</span></button>
   </nav>
   <button type="button" id="status-btn" title="Sincronizar ahora" class="flex items-center gap-2 text-[11px] font-medium px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 cursor-pointer">
    <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span><span id="cloud-text" class="hidden sm:inline">Conectando…</span>
@@ -45,6 +45,42 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
 </header>
 
 <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+ <!-- INICIO -->
+ <section id="view-home" class="max-w-3xl mx-auto fade text-center py-8 sm:py-14">
+  <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">Bienvenido a nuestra <span class="text-brand-600">IGHO</span></h1>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
+   <button type="button" data-tab="calendar" class="card flex flex-col items-center gap-3 py-10 hover:-translate-y-1 hover:border-brand-200 transition cursor-pointer">
+    <span class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center"><i data-lucide="cake" class="w-7 h-7"></i></span>
+    <span class="text-xl font-bold text-slate-900">Cumpleaños</span><span class="text-xs text-slate-500">Registro y calendario</span>
+   </button>
+   <button type="button" data-tab="snacks" class="card flex flex-col items-center gap-3 py-10 hover:-translate-y-1 hover:border-brand-200 transition cursor-pointer">
+    <span class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center"><i data-lucide="coffee" class="w-7 h-7"></i></span>
+    <span class="text-xl font-bold text-slate-900">Refrigerios</span><span class="text-xs text-slate-500">Encargados de cada martes</span>
+   </button>
+  </div>
+  <button type="button" data-tab="admin" class="btn btn-l mt-8 text-[11px] px-3 py-1.5"><span id="home-admin-icon" class="inline-flex"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>Administrador</button>
+ </section>
+
+ <!-- REFRIGERIOS -->
+ <section id="view-snacks" class="hidden max-w-3xl mx-auto fade">
+  <div class="text-center mb-6">
+   <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Refrigerios Igho</h1>
+   <p class="text-slate-500 text-sm mt-2">Tres encargados por martes, elegidos al azar entre quienes registraron su cumpleaños. Nadie repite en el mismo mes ni hasta que todos hayan sido encargados.</p>
+  </div>
+  <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
+   <div class="flex items-center gap-3">
+    <button type="button" id="snack-prev" class="btn btn-l p-2.5"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+    <h2 id="snack-label" class="text-lg font-bold min-w-[150px] text-center"></h2>
+    <button type="button" id="snack-next" class="btn btn-l p-2.5"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+   </div>
+   <div class="flex items-center gap-2">
+    <button type="button" id="snack-today" class="btn btn-l">Este mes</button>
+    <button type="button" id="snack-regen" class="hidden btn btn-d"><i data-lucide="shuffle" class="w-3.5 h-3.5"></i>Regenerar mes</button>
+   </div>
+  </div>
+  <div id="snack-list" class="space-y-3"></div>
+ </section>
 
  <!-- REGISTRO -->
  <section id="view-form" class="max-w-xl mx-auto fade">
@@ -181,8 +217,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
      <h3 id="m-name" class="text-xl font-extrabold leading-tight"></h3><p id="m-dob" class="text-brand-100 text-xs mt-0.5"></p></div>
    </div>
    <div class="p-6 space-y-4">
-    <div class="grid grid-cols-2 gap-3">
-     <div class="bg-brand-50/70 border border-brand-200/70 rounded-2xl p-3.5 text-center"><span class="text-[11px] font-semibold uppercase text-brand-600 block">Edad en <span id="m-year"></span></span><span id="m-turning" class="text-3xl font-extrabold block mt-1"></span><span class="text-xs text-slate-500">años cumplidos</span></div>
+    <div class="grid grid-cols-1 gap-3">
      <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-center"><span class="text-[11px] font-semibold uppercase text-slate-500 block">Edad Actual</span><span id="m-current" class="text-3xl font-extrabold block mt-1"></span><span id="m-months" class="text-xs text-slate-500"></span></div>
     </div>
     <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-2.5 text-sm">
@@ -203,7 +238,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
 <script>
 // ============================ CONFIGURACIÓN ============================
 // URL de la aplicación web de Apps Script (Implementar → Administrar implementaciones).
-const API_URL = 'https://script.google.com/macros/s/AKfycbx6iJaMdq21KXKQ6HJi-xQ5rna_SJOdsm9pTrOCK9A28-kqJnL8_gGEOyBFcjVPGZloAg/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwybRCLnQFpUvxcODlvfGsJnk7XEFGzyKtaK8fXL7Iz_z6dYSpKx9H5lPJkI6o23duQWA/exec';
 const CACHE_KEY = 'cumpleigho_cache_v2';   // solo caché de lectura; la verdad está en Google Sheets
 const SYNC_EVERY_MS = 60000;
 const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -229,6 +264,7 @@ async function sync(feedback = false) {
     const r = await fetch(API_URL + '?action=list&t=' + Date.now());
     const j = await r.json();
     if (j.status !== 'ok' || !Array.isArray(j.records)) throw new Error(j.message || 'Respuesta inválida');
+    if (j.records.some(p => /^sheets-/.test(String(p.id)))) throw new Error('el script de Google sigue en su versión ANTIGUA (vuelve a implementarlo como Nueva versión)');
     // Reemplaza por completo: Google Sheets es la única fuente de verdad
     people = j.records.map(p => ({ id: String(p.id), firstName: String(p.firstName).trim(), lastName: String(p.lastName).trim(), dob: normalizeIso(p.dob) })).filter(p => p.dob);
     try { localStorage.setItem(CACHE_KEY, JSON.stringify(people)); } catch (e) {}
@@ -237,7 +273,8 @@ async function sync(feedback = false) {
     if (feedback) toast('Calendario actualizado desde Google Sheets.', 'success');
   } catch (e) {
     syncError = true;
-    toast('No se pudo sincronizar con Google Sheets. Se muestran datos guardados.', 'error');
+    console.error('Sync error:', e);
+    toast('No se pudo sincronizar: ' + (e.message || e) + '. Se muestran datos guardados.', 'error');
   } finally { syncing = false; setStatus(); }
 }
 
@@ -271,21 +308,22 @@ document.addEventListener('DOMContentLoaded', () => {
   $('sim-date').addEventListener('change', checkAlerts);
   $('upcoming-list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openModal(b.dataset.id, +b.dataset.year); });
   setupDateInputs(); setupForm();
-  switchView('form'); renderAll(); setStatus();
+  setupSnacks(); switchView('home'); renderAll(); setStatus();
   sync(false);
-  setInterval(() => { if (!document.hidden) sync(false); }, SYNC_EVERY_MS);
+  setInterval(() => { if (!document.hidden) { sync(false); if (!$('view-snacks').classList.contains('hidden')) loadSnacks(); } }, SYNC_EVERY_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(false); });
   window.addEventListener('online', () => sync(false));
   lucide.createIcons();
 });
 
 function switchView(name) {
-  ['form', 'calendar', 'admin'].forEach(v => {
+  ['home', 'form', 'calendar', 'snacks', 'admin'].forEach(v => {
     $('view-' + v).classList.toggle('hidden', v !== name);
     const t = document.querySelector(`.tab[data-tab="${v}"]`);
-    ['bg-white', 'text-brand-600', 'shadow-sm', 'font-semibold'].forEach(c => t.classList.toggle(c, v === name));
+    if (t) ['bg-white', 'text-brand-600', 'shadow-sm', 'font-semibold'].forEach(c => t.classList.toggle(c, v === name));
   });
   if (name === 'calendar') { renderAll(); sync(false); }
+  if (name === 'snacks') loadSnacks();
   if (name === 'admin') renderAdmin();
   lucide.createIcons();
 }
@@ -333,7 +371,9 @@ function setupForm() {
     if (!dt) { dobError('Ingresa una fecha válida en formato DD/MM/AAAA o usa el calendario.'); return $('dob-text').focus(); }
     const btn = $('submit-btn'); btn.disabled = true;
     try {
-      await api('add', { id: uid(), firstName, lastName, dob: iso(dt) });   // se confirma la respuesta del servidor
+      const newId = uid();
+      const res = await api('add', { id: newId, firstName, lastName, dob: iso(dt) });
+      if (res.id !== newId) throw new Error('el script de Google es una versión ANTIGUA (no devuelve ID). Vuelve a implementarlo como Nueva versión');
       $('birthday-form').reset(); dobPreview(null); dobError('');
       calMonth = dt.getMonth(); calYear = now().getFullYear();
       toast(`¡${firstName} ${lastName} guardado en Google Sheets!`, 'success');
@@ -401,7 +441,6 @@ function openModal(id, year) {
   $('m-avatar').textContent = (p.firstName[0] || '') + (p.lastName[0] || '');
   $('m-name').textContent = `${p.firstName} ${p.lastName}`;
   $('m-dob').textContent = `Nació el ${bd} de ${MONTHS[bm - 1]} de ${by}`;
-  $('m-year').textContent = year; $('m-turning').textContent = year - by >= 0 ? year - by : '—';
   $('m-current').textContent = cur.years; $('m-months').textContent = `y ${cur.months} ${cur.months === 1 ? 'mes' : 'meses'}`;
   $('m-badge').textContent = left === 0 ? '🎉 ¡Está de cumpleaños hoy!' : 'Ficha de Cumpleaños';
   $('m-count').textContent = left === 0 ? '¡Es hoy! 🎂' : `Faltan ${left} ${left === 1 ? 'día' : 'días'}`;
@@ -421,8 +460,8 @@ function renderAdmin() {
   const on = !!adminPin;
   $('lock-screen').classList.toggle('hidden', on);
   $('admin-content').classList.toggle('hidden', !on);
-  const ic = document.querySelector('.tab[data-tab="admin"] i, .tab[data-tab="admin"] svg');
-  if (ic) ic.outerHTML = `<i data-lucide="${on ? 'unlock' : 'lock'}" class="w-4 h-4 ${on ? 'text-emerald-600' : 'text-slate-400'}"></i>`;
+  const hi = $('home-admin-icon'); if (hi) hi.innerHTML = `<i data-lucide="${on ? 'unlock' : 'lock'}" class="w-3.5 h-3.5 ${on ? 'text-emerald-600' : 'text-slate-500'}"></i>`;
+  $('snack-regen').classList.toggle('hidden', !on);
   if (on) checkAlerts(); else { $('pin-input').value = ''; setTimeout(() => $('pin-input').focus(), 50); }
   lucide.createIcons();
 }
@@ -475,6 +514,59 @@ function emailAlert(test) {
   const body = `Hola,\n\nRecordatorio generado desde cumpleIGHO.\n${fallback ? '(Prueba con el próximo cumpleaños registrado)' : `Fecha: ${r.getDate()} de ${MONTHS[r.getMonth()]} de ${r.getFullYear()}`}\n\nPersonas que cumplen años:\n${lines}\n\n¡No olvides felicitarles!\n— Sistema cumpleIGHO`;
   window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   toast('Abriendo cliente de correo…', 'success');
+}
+
+// ============================ REFRIGERIOS ============================
+let snackYear = now().getFullYear(), snackMonth = now().getMonth();
+const mkey = (y, m) => `${y}-${String(m + 1).padStart(2, '0')}`;
+function setupSnacks() {
+  const move = d => { snackMonth += d; if (snackMonth > 11) { snackMonth = 0; snackYear++; } else if (snackMonth < 0) { snackMonth = 11; snackYear--; } loadSnacks(); };
+  $('snack-prev').onclick = () => move(-1);
+  $('snack-next').onclick = () => move(1);
+  $('snack-today').onclick = () => { snackYear = now().getFullYear(); snackMonth = now().getMonth(); loadSnacks(); };
+  $('snack-regen').onclick = async () => {
+    if (!confirm(`¿Volver a sortear los encargados de ${MONTHS[snackMonth]} ${snackYear}?`)) return;
+    try { await api('regenSnacks', { pin: adminPin, month: mkey(snackYear, snackMonth) }); toast('Mes sorteado de nuevo.', 'success'); loadSnacks(); }
+    catch (e) { toast('No se pudo regenerar: ' + e.message, 'error'); }
+  };
+}
+function tuesdaysOf(y, m) { const out = [], d = new Date(y, m, 1); while (d.getMonth() === m) { if (d.getDay() === 2) out.push(iso(d)); d.setDate(d.getDate() + 1); } return out; }
+async function snackGet(key) {
+  const r = await fetch(API_URL + '?action=snacks&month=' + key + '&t=' + Date.now());
+  const j = await r.json();
+  if (j.status !== 'ok') throw new Error(j.message || 'Respuesta inválida');
+  if (!Array.isArray(j.assignments)) throw new Error('el script de Google no está actualizado (vuelve a implementarlo como Nueva versión)');
+  return j;
+}
+async function loadSnacks() {
+  const key = mkey(snackYear, snackMonth), t = now(), cur = mkey(t.getFullYear(), t.getMonth());
+  const nx = new Date(t.getFullYear(), t.getMonth() + 1, 1), nxt = mkey(nx.getFullYear(), nx.getMonth());
+  $('snack-label').textContent = `${MONTHS[snackMonth]} ${snackYear}`;
+  try {
+    let r = await snackGet(key);
+    if (!r.generated && (key === cur || (key === nxt && t.getDate() >= 28))) { await api('ensureSnacks', { month: key }); r = await snackGet(key); }
+    renderSnacks(r, key, cur);
+  } catch (e) {
+    $('snack-list').innerHTML = `<div class="card text-center text-sm text-rose-600">No se pudo cargar el calendario: ${esc(e.message)}</div>`;
+  }
+}
+function renderSnacks(r, key, cur) {
+  const box = $('snack-list'), tue = tuesdaysOf(snackYear, snackMonth), today = iso(now());
+  if (!r.generated) {
+    const prev = new Date(snackYear, snackMonth - 1, 28);
+    box.innerHTML = `<div class="card text-center text-sm text-slate-500">${key > cur ? `El calendario de ${MONTHS[snackMonth]} se generará automáticamente el 28 de ${MONTHS[prev.getMonth()]}.` : 'No hay calendario generado para este mes.'}</div>`;
+    return;
+  }
+  const by = {}; r.assignments.forEach(a => (by[a.date] = by[a.date] || []).push(a.name));
+  const need = tue.length * 3, nextTue = tue.find(d => d >= today);
+  const warn = people.length < need ? `<div class="bg-amber-50 border border-amber-300/80 rounded-2xl p-4 text-xs text-amber-900">Hay ${people.length} personas registradas y este mes tiene ${tue.length} martes: se necesitan al menos ${need} para llenar todos los cupos sin repetir a nadie en el mes.</div>` : '';
+  box.innerHTML = warn + tue.map(d => {
+    const [, m, dd] = d.split('-').map(Number), list = by[d] || [], isNext = d === nextTue && key === cur;
+    const chips = [0, 1, 2].map(i => list[i]
+      ? `<span class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-700 border border-brand-200/70 text-sm font-semibold">${esc(list[i])}</span>`
+      : '<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-sm">Sin asignar</span>').join('');
+    return `<div class="card p-5 ${isNext ? 'ring-2 ring-brand-600' : ''}"><div class="flex items-center justify-between mb-3"><h3 class="font-bold text-slate-900">Martes ${dd} de ${MONTHS[m - 1]}</h3>${d === today ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">¡Hoy!</span>' : isNext ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Próximo</span>' : ''}</div><div class="flex flex-wrap gap-2">${chips}</div></div>`;
+  }).join('');
 }
 
 // ============================ UTILIDADES ============================
