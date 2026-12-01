@@ -262,8 +262,8 @@ async function sync(feedback = false) {
   syncing = true; setStatus();
   try {
     const r = await fetch(API_URL + '?action=list&t=' + Date.now());
-    const j = await r.json();
-    if (j.status !== 'ok' || !Array.isArray(j.records)) throw new Error(j.message || 'Respuesta inválida');
+    const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch (e) { throw new Error('el script no devolvió JSON: ' + txt.slice(0, 120).replace(/\s+/g, ' ')); }
+    if (j.status !== 'ok' || !Array.isArray(j.records)) throw new Error(j.message || 'respuesta inesperada del script: ' + txt.slice(0, 200));
     if (j.records.some(p => /^sheets-/.test(String(p.id)))) throw new Error('el script de Google sigue en su versión ANTIGUA (vuelve a implementarlo como Nueva versión)');
     // Reemplaza por completo: Google Sheets es la única fuente de verdad
     people = j.records.map(p => ({ id: String(p.id), firstName: String(p.firstName).trim(), lastName: String(p.lastName).trim(), dob: normalizeIso(p.dob) })).filter(p => p.dob);
