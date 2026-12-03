@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IGHO — Cumpleaños y Refrigerios</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1d2a86">
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://unpkg.com/lucide@0.460.0"></script>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:{brand:{50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',600:'#7c3aed',700:'#6d28d9'}}}}}
+tailwind.config={theme:{extend:{fontFamily:{sans:['Poppins','sans-serif']},colors:{brand:{50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',600:'#7c3aed',700:'#6d28d9'}}}}}
 </script>
 <style type="text/tailwindcss">
 @layer components{
@@ -24,23 +25,76 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .fade{animation:fi .25s ease-out}
 </style>
+<style id="tema-habita">
+/* ===== Tema HABITA: fondo azul con textura, letras blancas ===== */
+body[class]{font-family:'Poppins',sans-serif;color:#fff!important;background-color:#1d2a86!important;background-attachment:fixed!important;
+ background-image:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.006 .012' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.08 0 0 0 0 0.35 0 0 0 .55 -.12'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>"),
+  radial-gradient(ellipse at 50% 15%,rgba(80,100,230,.28),transparent 62%),
+  radial-gradient(ellipse at 50% 100%,rgba(8,12,70,.55),transparent 70%)!important}
+h1,h2,h3,.font-display{font-family:'Amatic SC',cursive!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.03em;line-height:1!important}
+h1{font-size:clamp(2.8rem,8vw,4.2rem)!important}
+#view-home h1{font-size:clamp(3.4rem,11vw,6.5rem)!important}
+h2{font-size:2.1rem!important}h3{font-size:1.75rem!important}
+.font-display{font-size:2rem}
+/* Letras blancas */
+[class*="text-slate-"],[class*="text-brand-"],[class*="text-amber-"],[class*="text-emerald-"],[class*="text-rose-"],[class*="text-indigo-"]{color:#fff!important}
+[class*="text-slate-4"],[class*="text-slate-5"],[class*="text-slate-6"],[class*="text-brand-100"],.text-xs,.text-\[11px\]{opacity:1}
+[class*="text-slate-4"],[class*="text-slate-5"],[class*="text-slate-6"]{color:rgba(255,255,255,.8)!important}
+input,textarea{color:#fff!important;color-scheme:dark}
+::placeholder{color:rgba(255,255,255,.55)!important}
+/* Superficies translúcidas sobre el azul */
+header[class]{background:rgba(22,32,118,.82)!important}
+.card,[class*="bg-white"],[class*="bg-slate-50"],[class*="bg-slate-100"],[class*="bg-brand-50"],[class*="bg-brand-100"]{background:rgba(255,255,255,.08)!important}
+.card{backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(5,8,50,.35)!important}
+.tab[class*="bg-white"]{background:rgba(255,255,255,.24)!important}
+[class*="border-slate-"],[class*="border-brand-"],[class*="border-emerald-"],.card{border-color:rgba(255,255,255,.2)!important}
+[class*="bg-amber-"]{background:rgba(245,158,11,.35)!important}
+[class*="bg-emerald-"]{background:rgba(16,185,129,.28)!important}
+[class*="bg-rose-50"]{background:rgba(244,63,94,.2)!important}
+[class*="ring-brand"]{--tw-ring-color:#fff!important}
+/* Botón de Instagram con foto de perfil */
+.ig-btn:hover{background:rgba(255,255,255,.15)!important;border-color:rgba(255,255,255,.42)!important}
+.ig-btn:active{transform:scale(.98)}
+/* Botones y acentos */
+.btn-p,[class*="bg-brand-600"],[class*="bg-brand-700"]{background:#3b4fd1!important;color:#fff!important}
+.btn-p:hover{background:#4c60e6!important}
+.btn-l{background:rgba(255,255,255,.14)!important;color:#fff!important}.btn-l:hover{background:rgba(255,255,255,.24)!important}
+.btn-d,[class~="bg-slate-900"],[class~="bg-slate-800"]{background:#0e1655!important;color:#fff!important}
+.btn-d:hover{background:#18227a!important}
+[class*="bg-gradient"],.chip{background-image:linear-gradient(135deg,#4457e0,#2c3bb8)!important}
+#detail-modal [class~="bg-white"]{background:#16206b!important}
+#toasts>div{color:#fff!important}#toasts>.bg-rose-600{background:#e11d48!important}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3)}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
 
 <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
- <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-  <button type="button" data-tab="home" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
-   <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-purple-500 text-white flex items-center justify-center"><i data-lucide="cake" class="w-5 h-5"></i></div>
-   <span class="font-bold text-lg text-brand-600">IGHO</span>
-  </button>
-  <nav class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
-   <button type="button" class="tab" data-tab="form"><i data-lucide="user-plus" class="w-4 h-4"></i><span class="hidden sm:inline">Registrar</span></button>
-   <button type="button" class="tab" data-tab="calendar"><i data-lucide="calendar-days" class="w-4 h-4"></i><span class="hidden sm:inline">Calendario</span><span id="nav-badge" class="px-1.5 text-[11px] font-bold rounded-full bg-brand-100 text-brand-700">0</span></button>
-   <button type="button" class="tab" data-tab="snacks"><i data-lucide="coffee" class="w-4 h-4"></i><span class="hidden sm:inline">Refrigerios</span></button>
-  </nav>
-  <button type="button" id="status-btn" title="Sincronizar ahora" class="flex items-center gap-2 text-[11px] font-medium px-2.5 py-1.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 cursor-pointer">
-   <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span><span id="cloud-text" class="hidden sm:inline">Conectando…</span>
-  </button>
+ <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-3 items-center">
+  <div id="header-back" class="hidden justify-self-start">
+   <button type="button" id="back-btn" aria-label="Volver atrás" title="Volver atrás" class="p-1.5 -ml-1.5 rounded-xl cursor-pointer transition-transform hover:scale-110 active:scale-95">
+    <svg viewBox="0 0 68 42" class="w-12 h-8 sm:w-14 sm:h-9 overflow-visible" style="filter:drop-shadow(0 0 2px rgba(255,255,255,.45))" aria-hidden="true">
+     <defs>
+      <filter id="tiza-blanca" x="-15%" y="-15%" width="130%" height="130%">
+       <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="2" result="noise"/>
+       <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+     </defs>
+     <g filter="url(#tiza-blanca)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 21.5 C44 20.3, 26 21.7, 9 21" stroke-width="3.6" opacity="0.96"/>
+      <path d="M58 20.6 C41 21.6, 24 20.4, 11 21.3" stroke-width="1.4" stroke-dasharray="7 3 12 2" opacity="0.55"/>
+      <path d="M24 8.5 C18.5 13.5, 13.5 17.5, 8.5 21" stroke-width="3.6" opacity="0.96"/>
+      <path d="M22.5 10 C17.5 14.5, 13.5 18, 9.5 21" stroke-width="1.3" stroke-dasharray="5 3" opacity="0.5"/>
+      <path d="M8.5 21 C13.5 24.5, 18.5 28.5, 24 33.5" stroke-width="3.6" opacity="0.96"/>
+      <path d="M9.5 21 C14 24.2, 18.5 27.8, 22.5 32" stroke-width="1.3" stroke-dasharray="6 3" opacity="0.5"/>
+     </g>
+    </svg>
+   </button>
+  </div>
+  <button type="button" data-tab="home" class="col-start-2 justify-self-center font-display cursor-pointer" style="font-size:2.8rem">IGHO</button>
+  <div class="hidden"><button type="button" id="status-btn"><span id="cloud-dot"></span><span id="cloud-text"></span></button><span id="nav-badge"></span></div>
  </div>
 </header>
 
@@ -52,21 +106,58 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-10">
    <button type="button" data-tab="calendar" class="card flex flex-col items-center gap-3 py-10 hover:-translate-y-1 hover:border-brand-200 transition cursor-pointer">
     <span class="w-14 h-14 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center"><i data-lucide="cake" class="w-7 h-7"></i></span>
-    <span class="text-xl font-bold text-slate-900">Cumpleaños</span><span class="text-xs text-slate-500">Registro y calendario</span>
+    <span class="font-display text-3xl">Cumpleaños</span><span class="text-xs text-slate-500">Registro y calendario</span>
    </button>
    <button type="button" data-tab="snacks" class="card flex flex-col items-center gap-3 py-10 hover:-translate-y-1 hover:border-brand-200 transition cursor-pointer">
     <span class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center"><i data-lucide="coffee" class="w-7 h-7"></i></span>
-    <span class="text-xl font-bold text-slate-900">Refrigerios</span><span class="text-xs text-slate-500">Encargados de cada martes</span>
+    <span class="font-display text-3xl">Refrigerios</span><span class="text-xs text-slate-500">Encargados de cada martes</span>
    </button>
   </div>
-  <button type="button" data-tab="admin" class="btn btn-l mt-8 text-[11px] px-3 py-1.5"><span id="home-admin-icon" class="inline-flex"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>Administrador</button>
+  <div class="mt-6 flex flex-col items-center gap-5">
+   <a href="https://www.instagram.com/habita__ec?dmpr=bnVreXQ2cHJ5MWR2" target="_blank" rel="noopener noreferrer" aria-label="Instagram @habita__ec" class="card ig-btn flex flex-col items-center justify-center gap-2.5 w-full max-w-[260px] sm:max-w-[270px] py-5 px-6 hover:-translate-y-1 transition-all cursor-pointer">
+    <span class="relative w-[72px] h-[72px] shrink-0">
+     <svg viewBox="0 0 100 100" class="w-full h-full rounded-full ring-2 ring-white/50 shadow-lg" aria-hidden="true">
+      <defs>
+       <filter id="habita-chalk" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/>
+       </filter>
+      </defs>
+      <circle cx="50" cy="50" r="50" fill="#182375"/>
+      <g filter="url(#habita-chalk)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+       <!-- Techo y paredes de HABITA -->
+       <path d="M26 35 L50 13 L74 35" stroke-width="3.2"/>
+       <path d="M30.5 33 L32 71" stroke-width="3.2"/>
+       <path d="M69.5 33 L68.5 71" stroke-width="3.2"/>
+       <!-- HA -->
+       <path d="M40.5 27.5 L41 46 M49.5 27 L49.5 46 M40 36.8 L50 36" stroke-width="3"/>
+       <path d="M53.5 46 L57.5 27.5 L61.5 46 M54.5 39.5 L60.5 39" stroke-width="3"/>
+       <!-- BITA -->
+       <path d="M37 51.5 L37.5 69.5 M37 51.8 C42 51.3, 44 54.2, 43 57.5 C42.3 59.5, 39.8 60, 37.5 60 C43 59.5, 45 63, 44 67 C43 69.5, 39.8 70, 37.5 69.5" stroke-width="2.9"/>
+       <path d="M48.2 51.5 L48.2 69.5" stroke-width="2.9"/>
+       <path d="M51.2 51.5 L58.2 51.2 M54.7 51.5 L54.7 69.5" stroke-width="2.9"/>
+       <path d="M59.2 69.5 L62.5 51.5 L65.8 69.5 M60.2 63 L64.8 62.6" stroke-width="2.9"/>
+      </g>
+      <text x="50" y="83" text-anchor="middle" fill="#ffffff" font-family="Poppins, sans-serif" font-size="8.4" font-weight="500">House of faith</text>
+     </svg>
+     <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-[#1d2a86] border border-white/60 flex items-center justify-center shadow">
+      <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+       <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+      </svg>
+     </span>
+    </span>
+    <span class="text-sm sm:text-base font-semibold tracking-wide">@habita__ec</span>
+   </a>
+   <button type="button" data-tab="admin" class="btn btn-l text-[11px] px-3 py-1.5"><span id="home-admin-icon" class="inline-flex"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>Administrador</button>
+  </div>
  </section>
 
  <!-- REFRIGERIOS -->
  <section id="view-snacks" class="hidden max-w-3xl mx-auto fade">
   <div class="text-center mb-6">
    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Refrigerios Igho</h1>
-   <p class="text-slate-500 text-sm mt-2">Tres encargados por martes, elegidos al azar entre quienes registraron su cumpleaños. Nadie repite en el mismo mes ni hasta que todos hayan sido encargados.</p>
   </div>
   <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-3 mb-4">
    <div class="flex items-center gap-3">
@@ -86,18 +177,17 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']},colors:
  <section id="view-form" class="max-w-xl mx-auto fade">
   <div class="text-center mb-8">
    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Registra un Cumpleaños</h1>
-   <p class="text-slate-500 text-sm mt-2">Se guarda en Google Sheets y aparece en todos los dispositivos.</p>
   </div>
   <div class="card sm:p-8">
    <form id="birthday-form" class="space-y-5" novalidate>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-     <div><label for="firstName" class="block text-sm font-semibold mb-1.5">Nombre <span class="text-rose-500">*</span></label><input id="firstName" class="inp" placeholder="Ej. Valentina" autocomplete="off"></div>
-     <div><label for="lastName" class="block text-sm font-semibold mb-1.5">Apellido <span class="text-rose-500">*</span></label><input id="lastName" class="inp" placeholder="Ej. Rojas" autocomplete="off"></div>
+     <div><label for="firstName" class="block text-sm font-semibold mb-1.5">Nombre <span class="text-rose-500">*</span></label><input id="firstName" class="inp" autocomplete="off"></div>
+     <div><label for="lastName" class="block text-sm font-semibold mb-1.5">Apellido <span class="text-rose-500">*</span></label><input id="lastName" class="inp" autocomplete="off"></div>
     </div>
     <div>
      <label for="dob-text" class="block text-sm font-semibold mb-1.5">Fecha de nacimiento <span class="text-rose-500">*</span></label>
      <div class="relative flex items-center">
-      <input id="dob-text" class="inp pr-32" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA (ej. 15/08/1996)">
+      <input id="dob-text" class="inp pr-32" inputmode="numeric" maxlength="10">
       <label for="dob-picker" class="absolute right-1.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 cursor-pointer">
        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>Calendario<input type="date" id="dob-picker" class="sr-only">
       </label>
@@ -248,6 +338,7 @@ const now = () => new Date();
 let people = [], adminPin = null, adminEmail = '';
 let syncing = false, syncError = false, lastSync = null;
 let calYear = now().getFullYear(), calMonth = now().getMonth();
+let currentView = 'home', backTarget = 'home';
 
 // ============================ API ============================
 async function api(action, data = {}) {
@@ -292,6 +383,7 @@ function setStatus() {
 document.addEventListener('DOMContentLoaded', () => {
   try { people = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'); } catch (e) { people = []; }
   document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.tab)));
+  $('back-btn').onclick = () => switchView(backTarget);
   $('status-btn').onclick = $('refresh-btn').onclick = $('sync-btn').onclick = () => sync(true);
   $('prev-m').onclick = () => changeMonth(-1);
   $('next-m').onclick = () => changeMonth(1);
@@ -317,11 +409,14 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function switchView(name) {
+  backTarget = (name === 'form' && currentView === 'calendar') ? 'calendar' : 'home';
+  currentView = name;
   ['home', 'form', 'calendar', 'snacks', 'admin'].forEach(v => {
     $('view-' + v).classList.toggle('hidden', v !== name);
     const t = document.querySelector(`.tab[data-tab="${v}"]`);
     if (t) ['bg-white', 'text-brand-600', 'shadow-sm', 'font-semibold'].forEach(c => t.classList.toggle(c, v === name));
   });
+  $('header-back').classList.toggle('hidden', name === 'home');
   if (name === 'calendar') { renderAll(); sync(false); }
   if (name === 'snacks') loadSnacks();
   if (name === 'admin') renderAdmin();
