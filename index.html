@@ -14,7 +14,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Poppins','sans-serif']},color
 <style type="text/tailwindcss">
 @layer components{
 .card{@apply bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 p-6}
-.inp{@apply w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-600}
+.inp{@apply w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-transparent text-sm focus:bg-transparent focus:outline-none focus:ring-2 focus:ring-brand-600}
 .btn{@apply inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60}
 .btn-p{@apply bg-brand-600 hover:bg-brand-700 text-white}
 .btn-d{@apply bg-slate-900 hover:bg-slate-800 text-white}
@@ -42,14 +42,28 @@ h2{font-size:2.1rem!important}h3{font-size:1.75rem!important}
 [class*="text-slate-"],[class*="text-brand-"],[class*="text-amber-"],[class*="text-emerald-"],[class*="text-rose-"],[class*="text-indigo-"]{color:#fff!important}
 [class*="text-slate-4"],[class*="text-slate-5"],[class*="text-slate-6"],[class*="text-brand-100"],.text-xs,.text-\[11px\]{opacity:1}
 [class*="text-slate-4"],[class*="text-slate-5"],[class*="text-slate-6"]{color:rgba(255,255,255,.8)!important}
-input,textarea{color:#fff!important;color-scheme:dark}
+/* Cuadros de texto transparentes en todo momento */
+input,textarea,.inp,input:focus,textarea:focus,.inp:focus,input:hover,textarea:hover,.inp:hover{
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#fff!important;
+  color-scheme:dark;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill{
+  -webkit-text-fill-color:#fff!important;
+  transition:background-color 999999s ease-in-out 0s!important;
+}
 ::placeholder{color:rgba(255,255,255,.55)!important}
 /* Superficies translúcidas sobre el azul */
 header[class]{background:rgba(22,32,118,.82)!important}
 .card,[class*="bg-white"],[class*="bg-slate-50"],[class*="bg-slate-100"],[class*="bg-brand-50"],[class*="bg-brand-100"]{background:rgba(255,255,255,.08)!important}
+[class*="hover:bg-brand-100"]:hover,[class*="hover:bg-slate-100"]:hover{background:rgba(255,255,255,.18)!important}
 .card{backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(5,8,50,.35)!important}
 .tab[class*="bg-white"]{background:rgba(255,255,255,.24)!important}
-[class*="border-slate-"],[class*="border-brand-"],[class*="border-emerald-"],.card{border-color:rgba(255,255,255,.2)!important}
+[class*="border-slate-"],[class*="border-brand-"],[class*="border-emerald-"],.card{border-color:rgba(255,255,255,.25)!important}
 [class*="bg-amber-"]{background:rgba(245,158,11,.35)!important}
 [class*="bg-emerald-"]{background:rgba(16,185,129,.28)!important}
 [class*="bg-rose-50"]{background:rgba(244,63,94,.2)!important}
@@ -242,7 +256,7 @@ header[class]{background:rgba(22,32,118,.82)!important}
     <h2 class="text-2xl font-extrabold text-slate-900">Panel de Administrador</h2>
     <p class="text-sm text-slate-500 mt-1.5 mb-6">Ingresa el PIN de 4 dígitos. Se valida en el servidor (Google Apps Script).</p>
     <form id="pin-form" class="space-y-4">
-     <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" class="w-44 mx-auto block text-center text-2xl font-extrabold tracking-[0.5em] py-3 rounded-2xl border-2 border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-600">
+     <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" class="w-44 mx-auto block text-center text-2xl font-extrabold tracking-[0.5em] py-3 rounded-2xl border-2 border-slate-300 bg-transparent focus:bg-transparent focus:outline-none focus:border-brand-600">
      <button type="submit" id="pin-btn" class="btn btn-d w-full py-3.5 text-sm"><i data-lucide="unlock" class="w-4 h-4"></i>Desbloquear Panel</button>
     </form>
    </div>
